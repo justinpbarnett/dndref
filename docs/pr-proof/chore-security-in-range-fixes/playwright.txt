@@ -1,0 +1,41 @@
+[WebServer] npm warn exec The following package was not found and will be installed: serve@14.2.8
+
+Running 27 tests using 2 workers
+
+(node:3747) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3747) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [chromium] › e2e/app/ruleset-picker.spec.ts:12:7 › picking the game in Sources › starts on D&D, which is the world the sample campaign is in (1.2s)
+  ✓   3 [chromium] › e2e/app/ruleset-picker.spec.ts:19:7 › picking the game in Sources › asks only for the sources the chosen game reads (1.2s)
+  ✓   1 [chromium] › e2e/app/entity-detection.spec.ts:12:7 › voice entity detection › entity full name in speech surfaces a card (3.2s)
+  ✓   4 [chromium] › e2e/app/ruleset-picker.spec.ts:32:7 › picking the game in Sources › says the pick is not the switch, because the fields move before the save does (1.1s)
+  ✓   5 [chromium] › e2e/app/entity-detection.spec.ts:17:7 › voice entity detection › entity alias triggers the canonical card (3.2s)
+  ✓   6 [chromium] › e2e/app/ruleset-picker.spec.ts:39:7 › picking the game in Sources › matches a card name once the table is playing Magic (4.0s)
+  ✓   7 [chromium] › e2e/app/entity-detection.spec.ts:22:7 › voice entity detection › multiple entities in one utterance surface multiple cards (3.1s)
+  ✓   8 [chromium] › e2e/app/ruleset-picker.spec.ts:49:7 › picking the game in Sources › matches a two-faced card by the face that was actually spoken (4.0s)
+  ✓   9 [chromium] › e2e/app/entity-detection.spec.ts:28:7 › voice entity detection › unknown words produce no cards (3.2s)
+  ✓  10 [chromium] › e2e/app/ruleset-picker.spec.ts:56:7 › picking the game in Sources › clears cards from the game that is no longer being played (4.0s)
+  ✓  11 [chromium] › e2e/app/entity-detection.spec.ts:34:7 › voice entity detection › a mundane sentence does not fill the stack (3.1s)
+  ✓  12 [chromium] › e2e/app/ruleset-picker.spec.ts:65:7 › picking the game in Sources › leaves the session running across the switch (1.9s)
+  ✓  13 [chromium] › e2e/app/entity-detection.spec.ts:42:7 › voice entity detection › same entity mentioned twice produces only one card (5.7s)
+  ✓  14 [chromium] › e2e/app/ruleset-picker.spec.ts:75:7 › picking the game in Sources › finds the campaign again on the way back (6.0s)
+  ✓  16 [chromium] › e2e/app/session-controls.spec.ts:12:7 › session controls › idle: Start button and Ready status visible (283ms)
+  ✓  17 [chromium] › e2e/app/session-controls.spec.ts:18:7 › session controls › start: Listening status, Pause and Stop appear (608ms)
+  ✓  18 [chromium] › e2e/app/session-controls.spec.ts:28:7 › session controls › rapid duplicate Start creates only one speech recognizer start (410ms)
+  ✓  19 [chromium] › e2e/app/session-controls.spec.ts:40:7 › session controls › start failure stays out of Listening and allows retry (946ms)
+  ✓  20 [chromium] › e2e/app/session-controls.spec.ts:54:7 › session controls › active: empty grid shows Awaiting entities (640ms)
+  ✓  21 [chromium] › e2e/app/session-controls.spec.ts:59:7 › session controls › pause: Paused status, Resume replaces Pause (965ms)
+  ✓  15 [chromium] › e2e/app/entity-detection.spec.ts:48:7 › voice entity detection › subsequent utterances add to existing cards (5.7s)
+  ✓  22 [chromium] › e2e/app/session-controls.spec.ts:67:7 › session controls › resume: back to Listening (1.3s)
+  ✓  24 [chromium] › e2e/app/session-controls.spec.ts:75:7 › session controls › ignored speech errors do not tear down the mic (776ms)
+  ✓  25 [chromium] › e2e/app/session-controls.spec.ts:84:7 › session controls › fatal speech errors stop restart attempts and show recovery controls (911ms)
+  ✓  26 [chromium] › e2e/app/session-controls.spec.ts:95:7 › session controls › stop: resets to idle, clears session (659ms)
+  ✓  23 [chromium] › e2e/app/entity-detection.spec.ts:55:7 › voice entity detection › text added while paused is not detected after resume (6.3s)
+  ✓  27 [chromium] › e2e/app/entity-detection.spec.ts:69:7 › voice entity detection › stop clears all cards; re-start detects fresh entities (6.0s)
+
+  27 passed (43.0s)

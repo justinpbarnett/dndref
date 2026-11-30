@@ -1,0 +1,39 @@
+command: npm audit --json
+BEFORE metadata.vulnerabilities
+{
+  "info": 0,
+  "low": 1,
+  "moderate": 16,
+  "high": 18,
+  "critical": 1,
+  "total": 36
+}
+BEFORE metadata.dependencies
+{
+  "prod": 655,
+  "dev": 242,
+  "optional": 33,
+  "peer": 2,
+  "peerOptional": 0,
+  "total": 910
+}
+AFTER metadata.vulnerabilities
+{
+  "info": 0,
+  "low": 0,
+  "moderate": 11,
+  "high": 8,
+  "critical": 0,
+  "total": 19
+}
+AFTER metadata.dependencies
+{
+  "prod": 655,
+  "dev": 240,
+  "optional": 30,
+  "peer": 2,
+  "peerOptional": 0,
+  "total": 908
+}
+before nodes 36
+after nodes 19

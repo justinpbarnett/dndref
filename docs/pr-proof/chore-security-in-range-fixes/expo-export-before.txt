@@ -1,0 +1,30 @@
+Starting Metro Bundler
+
+Static rendering is enabled. Learn more: https://docs.expo.dev/router/web/static-rendering/
+Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+| (node:2529) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:2529) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:2529) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+Web node_modules/expo-router/entry.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.1% (194/320)
+λ node_modules/@expo/router-server/node/render.js ▓▓▓░░░░░░░░░░░░░ 21.9% ( 80/171)
+Web node_modules/expo-router/entry.js ▓▓▓▓▓▓▓▓▓░░░░░░░ 59.9% (428/553)
+λ node_modules/@expo/router-server/node/render.js ▓▓▓▓▓▓░░░░░░░░░░ 40.6% (391/614)
+Web node_modules/expo-router/entry.js ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 79.8% (663/742)
+λ node_modules/@expo/router-server/node/render.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░ 87.8% (836/892)
+λ Bundled 12696ms node_modules/@expo/router-server/node/render.js (972 modules)
+Web Bundled 12950ms node_modules/expo-router/entry.js (953 modules)
+
+› web bundles (1):
+_expo/static/js/web/entry-5e2290069f944e113c7031639d9292be.js (1.7MB)
+
+› Static routes (5):
+/debug (23KB)
+/ (index) (26KB)
+/settings (37KB)
+/_sitemap (19KB)
+/+not-found (19KB)
+
+Exported: dist

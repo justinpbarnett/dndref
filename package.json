@@ -32,14 +32,14 @@
     "react-native-web": "0.21.4"
   },
   "devDependencies": {
-    "@babel/core": "^7.25.0",
+    "@babel/core": "^7.29.16",
     "@playwright/test": "^1.65.1",
     "@types/react": "~19.2.18",
-    "@typescript-eslint/parser": "^8.57.2",
+    "@typescript-eslint/parser": "^8.74.0",
     "eslint": "^8.57.0",
     "eslint-plugin-import": "^2.32.0",
     "playwright": "^1.65.1",
     "typescript": "~5.9.2",
-    "vitest": "^4.1.2"
+    "vitest": "^4.1.12"
   }
 }

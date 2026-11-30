@@ -1,0 +1,7 @@
+# wc -c after `npx expo export --platform web` with @react-navigation/core 7.25.0
+23114 dist/debug.html
+1730387 dist/_expo/static/js/web/entry-49567825fc1003c8d4c260e454e043b5.js
+26409 dist/index.html
+18918 dist/+not-found.html
+36778 dist/settings.html
+18918 dist/_sitemap.html

@@ -1,0 +1,89 @@
+
+> dnd-ref@0.1.0 lint
+> eslint .
+
+
+/agent/repos/dndref/app/_layout.tsx
+  5:1  warning  There should be at least one empty line between import groups  import/order
+
+/agent/repos/dndref/src/context/card-stack.ts
+  2:1  warning  `./session-types` type import should occur before type import of `../entities/index`  import/order
+
+/agent/repos/dndref/src/context/session-runtime/stt-lifecycle.ts
+  3:1  warning  `./runtime-types` type import should occur before import of `../../stt/capture-session`  import/order
+
+/agent/repos/dndref/src/context/ui-settings/UISettingsCore.tsx
+   7:1  warning  `./color-scheme-model` import should occur before type import of `../../card-size-configs`  import/order
+  13:1  warning  `./persistence` import should occur before type import of `../../card-size-configs`         import/order
+
+/agent/repos/dndref/src/context/ui-settings/persistence.ts
+  6:1  warning  `./color-scheme-model` import should occur before import of `../../card-size-configs`  import/order
+
+/agent/repos/dndref/src/context/use-session-runtime-controller.ts
+  5:1  warning  `./session-runtime` import should occur before import of `../entities/detection-tuning`  import/order
+
+/agent/repos/dndref/src/entities/ai-parser.ts
+  3:1  warning  There should be at least one empty line between import groups  import/order
+  4:1  warning  `./ingestion` import should occur before import of `./index`   import/order
+
+/agent/repos/dndref/src/entities/ingestion.ts
+  1:1  warning  There should be at least one empty line between import groups               import/order
+  2:1  warning  `./markdown-ingestion` import should occur before import of `./index`       import/order
+  3:1  warning  `./ingestion/normalization` import should occur before import of `./index`  import/order
+
+/agent/repos/dndref/src/entities/providers/file-upload.test.ts
+  24:1  warning  `../../storage/app-data` import should occur before import of `../../storage/uploads`  import/order
+
+/agent/repos/dndref/src/proxy.test.ts
+   9:1  warning  `./proxy-routes` import should occur before import of `../workers/cors-proxy/index`  import/order
+  10:1  warning  `./proxy` import should occur before import of `../workers/cors-proxy/index`         import/order
+
+/agent/repos/dndref/src/settings/SettingsRoute.tsx
+  4:1  warning  `../context/ui-settings` import should occur after import of `./use-settings-screen-controller`  import/order
+
+/agent/repos/dndref/src/settings/files-settings-category.ts
+   9:1  warning  `../storage/app-data` import should occur before import of `../storage/uploads`        import/order
+  12:1  warning  `./files-settings-services` import should occur before import of `../storage/uploads`  import/order
+
+/agent/repos/dndref/src/settings/types.ts
+  3:1  warning  `../storage/settings` type import should occur before type import of `../storage/uploads`  import/order
+  5:1  warning  `./styles` type import should occur before type import of `../context/ui-settings`         import/order
+
+/agent/repos/dndref/src/settings/use-settings-screen-controller.ts
+   8:1  warning  `../storage/app-data` import should occur before import of `../utils/error-message`                  import/order
+   9:1  warning  `../storage/settings` import should occur before import of `../utils/error-message`                  import/order
+  10:1  warning  `./constants` type import should occur before import of `../context/data-sources/provider`           import/order
+  11:1  warning  `./files-settings-category` import should occur before import of `../context/data-sources/provider`  import/order
+  12:1  warning  `./voice-settings-category` import should occur before import of `../context/data-sources/provider`  import/order
+
+/agent/repos/dndref/src/settings/voice-settings-category.test.ts
+  6:1  warning  `./voice-settings-category` import should occur before import of `../stt/index`  import/order
+
+/agent/repos/dndref/src/storage/app-data.ts
+  5:1  warning  `./keys` import should occur before import of `../stt/index`  import/order
+
+/agent/repos/dndref/src/stt/capture-session.test.ts
+  3:1  warning  There should be no empty line within import group              import/order
+  5:1  warning  There should be at least one empty line between import groups  import/order
+
+/agent/repos/dndref/src/stt/deepgram-browser.ts
+  1:1  warning  `./deepgram-capture-base` import should occur after import of `./deepgram/browser-socket`              import/order
+  2:1  warning  `./deepgram/browser-media` import should occur after import of `./deepgram/browser-capture-resources`  import/order
+
+/agent/repos/dndref/src/stt/deepgram-native.ts
+  1:1  warning  `../utils/error-message` import should occur after import of `./deepgram/native-transcription`   import/order
+  2:1  warning  `./deepgram-capture-base` import should occur after import of `./deepgram/native-transcription`  import/order
+
+/agent/repos/dndref/src/stt/deepgram/native-chunk-recorder.ts
+  3:1  warning  `./native-audio-recorder` import should occur before import of `../../utils/async-operation-queue`  import/order
+
+/agent/repos/dndref/src/stt/web-speech.ts
+  1:1  warning  There should be at least one empty line between import groups                        import/order
+  1:1  warning  `./index` import should occur after type import of `./web-speech/recognition-types`  import/order
+
+/agent/repos/dndref/src/type-accent.ts
+  2:1  warning  `./color-types` type import should occur before type import of `./entities/index`  import/order
+
+✖ 37 problems (0 errors, 37 warnings)
+  0 errors and 37 warnings potentially fixable with the `--fix` option.
+

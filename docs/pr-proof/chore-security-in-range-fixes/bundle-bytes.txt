@@ -1,0 +1,15 @@
+# wc -c of dist after `npx expo export --platform web` on main (facf80a), before the lockfile change
+23114 dist/debug.html
+1718799 dist/_expo/static/js/web/entry-5e2290069f944e113c7031639d9292be.js
+26409 dist/index.html
+18918 dist/+not-found.html
+36778 dist/settings.html
+18918 dist/_sitemap.html
+
+# wc -c of dist after `npx expo export --platform web` on this branch
+23114 dist/debug.html
+1718805 dist/_expo/static/js/web/entry-f6c27c57fd18b6dce78d42a6bed0c11c.js
+26409 dist/index.html
+18918 dist/+not-found.html
+36778 dist/settings.html
+18918 dist/_sitemap.html

@@ -1,0 +1,5 @@
+reference: Ready visible, url=http://localhost:3333/
+settings tab: Display visible, url=http://localhost:3333/settings
+reference tab: Ready visible, url=http://localhost:3333/
+direct /settings: Display visible, url=http://localhost:3333/settings
+direct /: Start visible, url=http://localhost:3333/
