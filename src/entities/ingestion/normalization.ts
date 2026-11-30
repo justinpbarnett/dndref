@@ -9,6 +9,7 @@ export type NormalizeIngestedEntityOptions = {
   idPrefix?: string;
   idNamespace?: string | number;
   index?: number;
+  catalog?: boolean;
 };
 
 export function normalizeIngestedEntity(
@@ -31,6 +32,8 @@ export function normalizeIngestedEntity(
 
   const image = normalizeNonEmptyString(record.image);
   if (image) entity.image = image;
+
+  if (options.catalog) entity.catalog = true;
 
   return entity;
 }
@@ -61,8 +64,9 @@ const splitAliasString = (value: string): string[] =>
     .filter(Boolean);
 
 function normalizeSummary(summary: unknown, description: unknown): string {
-  const value = typeof summary === "string" ? summary : description;
-  return typeof value === "string" ? value.trim() : "";
+  const fromSummary = typeof summary === "string" ? summary.trim() : "";
+  if (fromSummary) return fromSummary;
+  return typeof description === "string" ? description.trim() : "";
 }
 
 const buildEntityId = (name: string, options: NormalizeIngestedEntityOptions): string =>
