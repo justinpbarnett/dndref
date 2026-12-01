@@ -13,7 +13,7 @@ function mapFolded(text: string): Mapped {
     for (const ch of raw.toLowerCase().normalize("NFD")) {
       if (DIACRITIC.test(ch) || ch === "'" || ch === "\u2019") continue;
       chars.push(ch);
-      endAt.push(next);
+      for (let unit = 0; unit < ch.length; unit++) endAt.push(next);
     }
     index = next;
   }
