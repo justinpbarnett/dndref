@@ -81,5 +81,8 @@ export function unpinCard(cards: CardState[], instanceId: string): CardState[] {
   return insertAfterPinned(rest, { ...card, pinned: false });
 }
 
-export const dismissCard = (cards: CardState[], instanceId: string): CardState[] =>
-  cards.filter((card) => card.instanceId !== instanceId);
+export const dismissCard = (cards: CardState[], instanceId: string): CardState[] => {
+  const extracted = extractCard(cards, instanceId);
+  if (!extracted) return cards;
+  return extracted[1];
+};

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { addCard, addRankedCards, MAX_CARDS } from "./card-stack";
+import { addCard, addRankedCards, dismissCard, MAX_CARDS } from "./card-stack";
 import type { CardState } from "./session-types";
 import type { Entity } from "../entities/index";
 
@@ -20,6 +20,20 @@ const makeCard = (id: string, pinned = false): CardState => ({
 
 const fill = (count: number, pinned: boolean): CardState[] =>
   Array.from({ length: count }, (_, index) => makeCard(`card-${index}`, pinned));
+
+describe("dismissCard", () => {
+  it("returns the same stack when the id is not present", () => {
+    const stack = [makeCard("valdrath")];
+
+    expect(dismissCard(stack, "missing")).toBe(stack);
+  });
+
+  it("removes the card whose instance id matches", () => {
+    const stack = [makeCard("valdrath"), makeCard("guard")];
+
+    expect(dismissCard(stack, "valdrath-1").map((card) => card.entity.id)).toEqual(["guard"]);
+  });
+});
 
 describe("addCard", () => {
   it("keeps the stack unchanged when every card is pinned and there is no room", () => {
