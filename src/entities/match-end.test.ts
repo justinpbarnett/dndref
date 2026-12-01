@@ -37,4 +37,15 @@ describe("match ends", () => {
     expect(alignExactEnds(line, ["valdrath"])).toEqual([8]);
     expect(alignSpokenEnds("\u039a\u039f\u03a3\u039c\u039f\u03a3 Valdrath", ["valdrath"])).toEqual([15]);
   });
+
+  it("ends a word on its last letter when an emoji precedes it", () => {
+    const line = "\uD83D\uDE00 Valdrath watches";
+    const valdrathEnd = line.indexOf("Valdrath") + "Valdrath".length;
+    expect(alignSpokenEnds(line, ["valdrath", "watches"])).toEqual([valdrathEnd, line.length]);
+    expect(line[valdrathEnd - 1]).toBe("h");
+
+    const exact = "\uD83D\uDE00\uD83D\uDE00 Lightning Bolt";
+    const lightningEnd = exact.indexOf("Lightning") + "Lightning".length;
+    expect(alignExactEnds(exact, ["lightning", "bolt"])).toEqual([lightningEnd, exact.length]);
+  });
 });

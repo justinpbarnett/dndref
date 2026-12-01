@@ -96,6 +96,20 @@ describe("carry-over does not revive a match that ended before the new speech", 
     );
   });
 
+  it("keeps a dismissed name dismissed when emoji in the carried tail shift the word ends", () => {
+    const runtime = listening(new EntityDetector([valdrath]));
+
+    runtime.appendTranscript("\uD83D\uDE00\uD83D\uDE00 Valdrath");
+    runtime.processTranscript();
+    expect(cardNames(runtime)).toEqual(["Valdrath the Undying"]);
+
+    runtime.dismiss(runtime.getSnapshot().cards[0].instanceId);
+    runtime.appendTranscript("okay what do we do next");
+    runtime.processTranscript();
+
+    expect(cardNames(runtime)).toEqual([]);
+  });
+
   it("keeps a dismissed exact-match card dismissed until the name is spoken again", () => {
     const bolt = entity("bolt", "Lightning Bolt");
     const runtime = listening(new EntityDetector([bolt], "exact"));
