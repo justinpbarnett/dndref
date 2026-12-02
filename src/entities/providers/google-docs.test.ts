@@ -9,7 +9,7 @@ vi.mock("react-native", () => ({ Platform: platform }));
 vi.mock("../ingestion", () => ingestionMocks);
 
 import { ingestMarkdownContent } from "../ingestion";
-import { fetchGoogleDocText, GoogleDocsProvider } from "./google-docs";
+import { extractGoogleDocId, fetchGoogleDocText, GoogleDocsProvider } from "./google-docs";
 
 const mockedIngestMarkdownContent = vi.mocked(ingestMarkdownContent);
 
@@ -22,6 +22,19 @@ describe("GoogleDocsProvider", () => {
   });
 
   afterEach(() => vi.unstubAllGlobals());
+
+  it("reads the document id from a logged-in Google Docs link", async () => {
+    expect(extractGoogleDocId("https://docs.google.com/document/u/0/d/doc_123/edit")).toBe("doc_123");
+    expect(extractGoogleDocId("https://docs.google.com/document/u/1/d/doc_123/edit?usp=sharing")).toBe("doc_123");
+
+    fetchMock.mockResolvedValue(textResponse(""));
+    await fetchGoogleDocText("https://docs.google.com/document/u/0/d/doc_123/edit");
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://proxy.dndref.com/google-docs/document/d/doc_123/export?format=txt",
+      expect.anything(),
+    );
+  });
 
   it("fetches the exported document text through the browser CORS proxy", async () => {
     fetchMock.mockResolvedValue(textResponse("# Moonlit Bazaar"));
