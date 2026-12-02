@@ -27,7 +27,7 @@ export async function fetchGoogleDocText(urlOrId: string): Promise<string> {
 }
 
 export function extractGoogleDocId(urlOrId: string): string {
-  const match = urlOrId.match(/\/document\/d\/([a-zA-Z0-9_-]+)/);
+  const match = urlOrId.match(/\/document\/(?:u\/\d+\/)?d\/([a-zA-Z0-9_-]+)/);
   if (match) return match[1];
   return urlOrId.trim();
 }
