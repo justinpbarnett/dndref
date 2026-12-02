@@ -38,6 +38,12 @@ describe("match ends", () => {
     expect(alignSpokenEnds("\u039a\u039f\u03a3\u039c\u039f\u03a3 Valdrath", ["valdrath"])).toEqual([15]);
   });
 
+  it("keeps a word together when a soft hyphen sits inside it", () => {
+    const line = "Vald\u00adrath watches";
+    expect(alignSpokenEnds(line, ["valdrath", "watches"])).toEqual([9, 17]);
+    expect(line[8]).toBe("h");
+  });
+
   it("ends a word on its last letter when an emoji precedes it", () => {
     const line = "\uD83D\uDE00 Valdrath watches";
     const valdrathEnd = line.indexOf("Valdrath") + "Valdrath".length;

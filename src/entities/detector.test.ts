@@ -237,6 +237,17 @@ describe("catalog spellings", () => {
   });
 });
 
+describe("soft hyphen", () => {
+  const valdrath = { id: "valdrath", name: "Valdrath", type: "NPC" as EntityType, aliases: [], summary: "" };
+
+  it("hears a name when a soft hyphen was pasted into the middle", () => {
+    const detector = new EntityDetector([valdrath]);
+    expect(detector.detect("Vald\u00adrath watches").map((entity) => entity.name)).toEqual(["Valdrath"]);
+    const pasted = new EntityDetector([{ ...valdrath, name: "Vald\u00adrath" }]);
+    expect(pasted.detect("Valdrath watches").map((entity) => entity.name)).toEqual(["Vald\u00adrath"]);
+  });
+});
+
 describe("slugify", () => {
   it.each([
     ["GIMBLE", "gimble"],

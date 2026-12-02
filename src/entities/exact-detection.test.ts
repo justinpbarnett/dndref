@@ -53,6 +53,11 @@ describe("exact name detection", () => {
     expect(detect("blocking with Eight and a Half Tails").map((e) => e.name)).toEqual(["Eight-and-a-Half-Tails"]);
   });
 
+  it("ignores a soft hyphen pasted into a name", () => {
+    const detect = exactDetection([card("Lightning Bolt")]);
+    expect(detect("cast Light\u00adning Bolt").map((e) => e.name)).toEqual(["Lightning Bolt"]);
+  });
+
   it("matches an accented name the way a transcript spells it without accents", () => {
     const detect = exactDetection([card("Faerûn")]);
     expect(detect("we sailed back to Faerun").map((e) => e.name)).toEqual(["Faerûn"]);

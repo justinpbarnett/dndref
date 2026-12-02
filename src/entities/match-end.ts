@@ -11,7 +11,7 @@ function mapFolded(text: string): Mapped {
     const raw = String.fromCodePoint(text.codePointAt(index) ?? 0);
     const next = index + raw.length;
     for (const ch of raw.toLowerCase().normalize("NFD")) {
-      if (DIACRITIC.test(ch) || ch === "'" || ch === "\u2019") continue;
+      if (DIACRITIC.test(ch) || ch === "'" || ch === "\u2019" || ch === "\u00ad") continue;
       chars.push(ch);
       for (let unit = 0; unit < ch.length; unit++) endAt.push(next);
     }
@@ -25,7 +25,7 @@ const folded = (text: string): string =>
     .toLowerCase()
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
-    .replace(/['\u2019]/g, "");
+    .replace(/['\u2019\u00ad]/g, "");
 
 function applyBonus(mapped: Mapped): Mapped {
   const pattern = new RegExp(DETECTION_TUNING.bonusSuffix, "gi");
