@@ -20,7 +20,7 @@ function spokenWords(text: string): string[] {
     .toLowerCase()
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
-    .replace(/['\u2019]/g, "")
+    .replace(/['\u2019\u00ad]/g, "")
     .replace(bonusSuffix(), " ")
     .split(/[^a-z]+/)
     .filter(Boolean);

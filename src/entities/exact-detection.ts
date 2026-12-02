@@ -31,19 +31,21 @@ import { DetectionMatch, Entity, EntityIndex, TranscriptMatcher } from "./index"
 /**
  * The one spelling both sides of the comparison are reduced to.
  *
- * Apostrophes are dropped rather than spaced, because a transcript may or may
- * not carry them ("Gaea's Cradle", "Gaeas Cradle") and both must land on the
- * same string. Every other separator becomes a space, because a transcript
- * spells a hyphenated name out in words ("Eight and a Half Tails"). Accents are
- * folded away first, because speech-to-text writes plain ASCII and a world full
- * of names like "Faerun" would otherwise never match the "Faerûn" it indexed.
+ * Apostrophes and soft hyphens are dropped rather than spaced, because a
+ * transcript may or may not carry them ("Gaea's Cradle", "Gaeas Cradle") and
+ * both must land on the same string. A soft hyphen is invisible, so it must
+ * not split the word it was pasted into. Every other separator becomes a
+ * space, because a transcript spells a hyphenated name out in words ("Eight
+ * and a Half Tails"). Accents are folded away first, because speech-to-text
+ * writes plain ASCII and a world full of names like "Faerun" would otherwise
+ * never match the "Faerûn" it indexed.
  */
 const normalize = (text: string): string =>
   text
     .toLowerCase()
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
-    .replace(/['\u2019]/g, "")
+    .replace(/['\u2019\u00ad]/g, "")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 

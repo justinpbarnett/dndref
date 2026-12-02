@@ -143,7 +143,7 @@ const wordTokens = (text: string): string[] =>
   text
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
-    .replace(/['\u2019]/g, "")
+    .replace(/['\u2019\u00ad]/g, "")
     .split(/[^A-Za-z]+/)
     .filter(Boolean);
 
