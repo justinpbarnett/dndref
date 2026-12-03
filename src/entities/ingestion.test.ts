@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { ingestEntityRecords, ingestJsonContent, ingestMarkdownContent, normalizeIngestedEntity } from "./ingestion";
+import {
+  ingestEntityRecords,
+  ingestJsonContent,
+  ingestMarkdownContent,
+  ingestUploadedFile,
+  normalizeIngestedEntity,
+} from "./ingestion";
 
 describe("world data ingestion", () => {
   it("normalizes entity type, ids, aliases, and summaries for shared ingested records", () => {
@@ -121,5 +127,21 @@ Commands the east watch.
         summary: "Spymaster of the Dawnwarden Order.",
       },
     ]);
+  });
+
+  it("reads a JSON upload whose file starts with a byte order mark", () => {
+    const content =
+      "\uFEFF" +
+      JSON.stringify([{ name: "Valdrath", type: "NPC", summary: "lich", aliases: ["the lich"] }]);
+
+    expect(ingestUploadedFile({ name: "world.json", content })).toMatchObject([
+      { name: "Valdrath", type: "NPC", summary: "lich", aliases: ["the lich"] },
+    ]);
+  });
+
+  it("reads a markdown note whose file starts with a byte order mark", () => {
+    expect(
+      ingestUploadedFile({ name: "world.md", content: "\uFEFF# Valdrath\nType: NPC\n\nLich lord." }),
+    ).toMatchObject([{ name: "Valdrath", type: "NPC", summary: "Lich lord." }]);
   });
 });

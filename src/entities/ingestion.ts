@@ -15,8 +15,10 @@ export type UploadedWorldDataIngestionOptions = {
   onJsonParseError?: (error: unknown) => void;
 };
 
+const withoutLeadingBom = (content: string): string => content.replace(/^\uFEFF/, "");
+
 export const ingestMarkdownContent = (content: string): EntityIndex =>
-  ingestMarkdownContentWithNormalizer(content, normalizeIngestedEntity);
+  ingestMarkdownContentWithNormalizer(withoutLeadingBom(content), normalizeIngestedEntity);
 
 /**
  * Every world source ends here: raw records in, entities out. Records without a
@@ -43,7 +45,7 @@ export function ingestJsonContent(
   content: string,
   options: Omit<NormalizeIngestedEntityOptions, "index"> = {},
 ): EntityIndex {
-  const data = JSON.parse(content) as unknown;
+  const data = JSON.parse(withoutLeadingBom(content)) as unknown;
   return ingestEntityRecords(Array.isArray(data) ? data : [], options);
 }
 
