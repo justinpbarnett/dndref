@@ -34,7 +34,7 @@ export class NotionApiClient {
   }
 
   private async fetchChildrenPage(blockId: string, cursor?: string): Promise<NotionChildrenResponse> {
-    const path = `/v1/blocks/${blockId}/children${cursor ? `?start_cursor=${cursor}` : ""}`;
+    const path = `/v1/blocks/${blockId}/children${cursor ? `?start_cursor=${encodeURIComponent(cursor)}` : ""}`;
     const res = await fetchOutbound("notion", path, { sourceName: "Notion API", headers: this.headers });
     if (!res.ok) throw new Error(`Notion API error: ${res.status}`);
     return (await res.json()) as NotionChildrenResponse;
