@@ -42,15 +42,14 @@ export async function parseWithAI(content: string, apiKey: string): Promise<Enti
     throw new Error(`AI parse failed (${res.status}): ${body.slice(0, 200)}`);
   }
 
-  const data = (await res.json()) as { content: Array<{ text: string }> };
-  const raw = data.content[0]?.text ?? "[]";
-
-  const match = raw.match(/\[[\s\S]*\]/);
+  const data = (await res.json()) as { content?: Array<{ text?: string }> | null };
+  const raw = data?.content?.[0]?.text ?? "";
+  const match = firstJsonArray(raw);
   if (!match) throw new Error("AI returned no JSON array");
 
   let items: unknown;
   try {
-    items = JSON.parse(match[0]);
+    items = JSON.parse(match);
   } catch {
     throw new Error("AI returned invalid JSON");
   }
@@ -58,4 +57,29 @@ export async function parseWithAI(content: string, apiKey: string): Promise<Enti
   if (!Array.isArray(items)) return [];
 
   return ingestEntityRecords(items, { idPrefix: "ai", idNamespace: Date.now() });
+}
+
+function firstJsonArray(raw: string): string | null {
+  const start = raw.indexOf("[");
+  if (start < 0) return null;
+
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let index = start; index < raw.length; index++) {
+    const char = raw[index];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === '"') inString = false;
+      continue;
+    }
+    if (char === '"') inString = true;
+    else if (char === "[") depth += 1;
+    else if (char === "]") {
+      depth -= 1;
+      if (depth === 0) return raw.slice(start, index + 1);
+    }
+  }
+  return null;
 }
