@@ -97,6 +97,22 @@ Commands the east watch.
     ]);
   });
 
+  it("does not ingest a heading inside a closed fence", () => {
+    const fenced = ingestMarkdownContent("# Real\n\nKept.\n\n```\n## NotReal\n\nHidden.\n```\n\n# AlsoReal\n\nKept too.\n");
+    const tilded = ingestMarkdownContent("# Real\n\n~~~\n## NotReal\n~~~\n\n# AlsoReal\n\nKept.\n");
+    const inline = ingestMarkdownContent("# Real\n\nSee ``` not a fence.\n\n# Next\n\nBody.\n");
+
+    expect(fenced.map((entity) => entity.name)).toEqual(["Real", "AlsoReal"]);
+    expect(tilded.map((entity) => entity.name)).toEqual(["Real", "AlsoReal"]);
+    expect(inline.map((entity) => entity.name)).toEqual(["Real", "Next"]);
+  });
+
+  it("does not ingest a heading inside an HTML comment", () => {
+    const commented = ingestMarkdownContent("# Real\n\nBody.\n\n<!--\n## CommentedOut\n-->\n\n# After\n\nBody.\n");
+
+    expect(commented.map((entity) => entity.name)).toEqual(["Real", "After"]);
+  });
+
   it("ingests JSON arrays with upload-style ids and description fallback summaries", () => {
     const entities = ingestJsonContent(
       JSON.stringify([

@@ -47,7 +47,7 @@ function normalizeMarkdownBlock(block: MarkdownBlock, normalizeEntity: MarkdownE
 
 function getHeadingBlocks(content: string): MarkdownBlock[] {
   const headingRe = /^(#{1,3})\s+(.+?)\s*#*\s*$/gm;
-  const matches = Array.from(content.matchAll(headingRe));
+  const matches = Array.from(visibleForHeadings(content).matchAll(headingRe));
 
   return matches.map((match, index) => {
     const start = (match.index ?? 0) + match[0].length;
@@ -59,6 +59,14 @@ function getFallbackBlock(content: string): MarkdownBlock[] {
   const lines = content.trim().split("\n");
   const name = lines.shift()?.trim() ?? "";
   return name ? [{ name, body: lines.join("\n") }] : [];
+}
+
+const blankKept = (text: string) => text.replace(/[^\n]/g, " ");
+
+function visibleForHeadings(content: string): string {
+  return content
+    .replace(/^[ \t]{0,3}(`{3,}|~{3,})[^\n]*\r?\n[\s\S]*?\r?\n[ \t]{0,3}\1[ \t]*\r?$/gm, blankKept)
+    .replace(/<!--[\s\S]*?-->/g, blankKept);
 }
 
 const cleanHeading = (name: string) => name.replace(/\*\*/g, "").trim();
