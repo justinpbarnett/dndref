@@ -113,6 +113,74 @@ Commands the east watch.
     expect(commented.map((entity) => entity.name)).toEqual(["Real", "After"]);
   });
 
+  it("does not apply type or aliases from inside a masked fence", () => {
+    expect(
+      ingestMarkdownContent(
+        "# Real\nType: place\nAliases: the town\nA town.\n\n```\n## NotReal\nType: character\nAliases: the ghost\n```\n\n# AlsoReal\nType: faction\n",
+      ),
+    ).toEqual([
+      { id: "real", name: "Real", type: "Location", aliases: ["the town"], summary: "A town." },
+      { id: "alsoreal", name: "AlsoReal", type: "Faction", aliases: [], summary: "" },
+    ]);
+  });
+
+  it("does not apply type from inside a masked comment", () => {
+    expect(ingestMarkdownContent("# Real\nType: place\n\n<!--\n## NotReal\nType: character\n-->\n\n# After\n")).toEqual([
+      { id: "real", name: "Real", type: "Location", aliases: [], summary: "" },
+      { id: "after", name: "After", type: "Unknown", aliases: [], summary: "" },
+    ]);
+  });
+
+  it("keeps a heading that follows a tab-indented fence", () => {
+    expect(ingestMarkdownContent("\t```\n## ColumnZero\n\t```\n# After\n").map((entity) => entity.name)).toEqual([
+      "ColumnZero",
+      "After",
+    ]);
+  });
+
+  it("keeps a heading inside a four-space fence", () => {
+    expect(ingestMarkdownContent("    ```\n## ColumnZero\n    ```\n# After\n").map((entity) => entity.name)).toEqual([
+      "ColumnZero",
+      "After",
+    ]);
+  });
+
+  it("drops a heading inside a three-space fence", () => {
+    expect(ingestMarkdownContent("   ```\n## Inner\n   ```\n# After\n").map((entity) => entity.name)).toEqual(["After"]);
+  });
+
+  it("closes a fence on a longer run of the same marker", () => {
+    expect(
+      ingestMarkdownContent("```\n## Inside\n````\n## OutsideByCommonMark\n```\n# AfterExact\n").map((entity) => entity.name),
+    ).toEqual(["OutsideByCommonMark", "AfterExact"]);
+  });
+
+  it("keeps a heading between inline comment markers", () => {
+    expect(
+      ingestMarkdownContent("# Real\n\nSee `<!--` here.\n\n## ThisHeadingIsReal\n\nSee `-->` later.\n").map(
+        (entity) => entity.name,
+      ),
+    ).toEqual(["Real", "ThisHeadingIsReal"]);
+  });
+
+  it("keeps a heading after an unclosed fence", () => {
+    expect(ingestMarkdownContent("```\n## StillReal\n").map((entity) => entity.name)).toEqual(["StillReal"]);
+  });
+
+  it("does not invent an entity from a fence whose only heading is inside it", () => {
+    expect(ingestMarkdownContent("```\n## NotReal\n```\n")).toEqual([]);
+  });
+
+  it("keeps a comment that sits on the heading line", () => {
+    expect(ingestMarkdownContent("# Foo <!-- secret -->\n")).toEqual([
+      { id: "foo----secret---", name: "Foo <!-- secret -->", type: "Unknown", aliases: [], summary: "" },
+    ]);
+  });
+
+  it("keeps markup in a heading name", () => {
+    expect(ingestMarkdownContent("# Name <em>Bold</em>\n").map((entity) => entity.name)).toEqual(["Name <em>Bold</em>"]);
+  });
+
   it("ingests JSON arrays with upload-style ids and description fallback summaries", () => {
     const entities = ingestJsonContent(
       JSON.stringify([
