@@ -42,8 +42,8 @@ export async function parseWithAI(content: string, apiKey: string): Promise<Enti
     throw new Error(`AI parse failed (${res.status}): ${body.slice(0, 200)}`);
   }
 
-  const data = (await res.json()) as { content?: Array<{ text?: string }> | null };
-  const raw = data?.content?.[0]?.text ?? "";
+  const data = (await res.json()) as { content: Array<{ text: string }> };
+  const raw = data.content[0]?.text ?? "[]";
   const match = firstJsonArray(raw);
   if (!match) throw new Error("AI returned no JSON array");
 
